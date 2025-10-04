@@ -1,0 +1,27 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Heart Failure Prediction</title>
+  </head>
+  <body>
+    <h1>Heart Failure - Predict DEATH_EVENT</h1>
+    <form action="/predict" method="post">
+      {% for f in features %}
+        <label>{{f}}: <input name="{{f}}" required></label><br/>
+      {% endfor %}
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+      <h2>Result</h2>
+      <p>Prediction (1 = death event): <b>{{ result.prediction }}</b></p>
+      <p>Probability: <b>{{ result.probability }}</b></p>
+      <h3>Inputs</h3>
+      <pre>{{ result.inputs }}</pre>
+    {% endif %}
+  </body>
+</html>
+
+
